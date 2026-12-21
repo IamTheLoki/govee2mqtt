@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This is a fork of [wez/govee2mqtt](https://github.com/wez/govee2mqtt).
 
-## [2.0.3] - 2026-12-21
+## [2.0.4] - 2026-12-21
 
 ### Fixed
 - Build failure on `main` after the weekly `cargo update` (#22): `openssl-src` jumped to
