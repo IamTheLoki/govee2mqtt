@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 This is a fork of [wez/govee2mqtt](https://github.com/wez/govee2mqtt).
 
+## [2.0.3] - 2026-12-21
+
+### Fixed
+- Build failure on `main` after the weekly `cargo update` (#22): `openssl-src` jumped to
+  400.1.0 (OpenSSL 4.1), whose opaque `ASN1_OCTET_STRING` type breaks the vendored
+  mosquitto C code (`tls_mosq.c`). `openssl-src`, `openssl-sys` and `openssl` are back to
+  300.6.1 (OpenSSL 3.6.3), 0.9.118 and 0.10.82.
+
+### Changed
+- `Cargo.toml` now limits `openssl` to `<0.10.83` and `openssl-sys` to `<0.9.119`, so
+  future `cargo update` runs cannot pull in OpenSSL 4 again. Remove the limits once
+  mosquitto-rs supports OpenSSL 4.
+
 ## [2.0.2] - 2026-10-24
 
 Security release: resolves all open Dependabot alerts. No functional changes.
