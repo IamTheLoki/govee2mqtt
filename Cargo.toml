@@ -32,7 +32,7 @@ uncased = "0.9.9"
 # Limit to OpenSSL 3.x: openssl 0.10.83 / openssl-sys 0.9.119 pull in openssl-src 400
 # (OpenSSL 4), whose opaque ASN1 types break the vendored mosquitto C code.
 openssl = ">=0.10.76, <0.10.83"
-openssl-sys = ">=0.9.118, <0.9.119"
+openssl-sys = ">=0.9.118, <0.9.120"
 p12 = "0.6.3"
 axum = "0.8.8"
 tower-http = { version = "0.7.1", features = ["fs"] }
