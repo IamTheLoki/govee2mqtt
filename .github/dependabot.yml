@@ -6,6 +6,13 @@ updates:
       interval: daily
       time: "04:00"
     open-pull-requests-limit: 10
+    # OpenSSL bei 3.x halten: ab diesen Versionen wird OpenSSL 4 gezogen,
+    # womit der mitgelieferte mosquitto-C-Code nicht baut (siehe Cargo.toml).
+    ignore:
+      - dependency-name: openssl
+        versions: [">=0.10.83"]
+      - dependency-name: openssl-sys
+        versions: [">=0.9.119"]
     # Das fasst alle Cargo-Updates in einem PR zusammen:
     groups:
       cargo-dependencies:
